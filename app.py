@@ -27,7 +27,7 @@ st.sidebar.title("✦ AI Dev Helper")
 st.sidebar.caption("Design better. Code smarter.")
 mode = st.sidebar.selectbox("Workspace", ["UX review", "Color contrast", "Code review", "Documentation"])
 st.sidebar.divider()
-st.sidebar.caption("v0.2.1 · Preview")
+st.sidebar.caption("v0.2.2 · Preview")
 st.sidebar.markdown("[Source code](https://github.com/vadivel0085/-ai-dev-helper)")
 st.caption("AI DEV HELPER / WORKSPACE")
 st.title(mode)
@@ -51,7 +51,7 @@ if mode == "Color contrast":
     st.caption("Color contrast alone does not establish WCAG compliance.")
 else:
     st.info("AI requests send your input to Google Gemini. Do not submit confidential designs, personal data or credentials.")
-    key = os.getenv("GEMINI_API_KEY")
+    key = os.getenv("GEMINI_API_KEY", "").strip()
     st.caption("Shared preview limit: 10 AI requests per hour per running server.")
     if not key:
         st.warning("Configure GEMINI_API_KEY in your environment to enable AI features.")
@@ -83,7 +83,7 @@ else:
                 else:
                     parts.append(code)
                 with st.spinner("Generating feedback..."):
-                    response = client.models.generate_content(model=os.getenv("GEMINI_MODEL","gemini-2.5-flash"), contents=parts)
+                    response = client.models.generate_content(model=os.getenv("GEMINI_MODEL","gemini-2.5-flash"), contents=[types.Content(role="user", parts=[types.Part.from_text(text=p) if isinstance(p, str) else p for p in parts])])
                 st.session_state["report_" + mode] = response.text or "No feedback returned."
             except errors.APIError as exc:
                 code = getattr(exc, "code", None)
@@ -97,6 +97,20 @@ else:
                     503: "Google Gemini is temporarily unavailable. Try again later."
                 }
                 st.error(messages.get(code, "Gemini API request failed. Check your project configuration."))
+                if code == 400:
+                    detail = str(getattr(exc, "message", "")).lower()
+                    if "api key not valid" in detail or "api_key_invalid" in detail:
+                        st.caption("Diagnostic: API key rejected.")
+                    elif "location" in detail or "region" in detail:
+                        st.caption("Diagnostic: provider region restriction.")
+                    elif "mime" in detail or "image" in detail:
+                        st.caption("Diagnostic: image format or model image support.")
+                    elif "billing" in detail or "free tier" in detail:
+                        st.caption("Diagnostic: project billing or free-tier restriction.")
+                    elif "model" in detail:
+                        st.caption("Diagnostic: model configuration or capability.")
+                    else:
+                        st.caption("Diagnostic: other invalid request; test a text-only request.")
                 if isinstance(code, int):
                     st.caption(f"Gemini error code: {code}")
             except Exception as exc:
