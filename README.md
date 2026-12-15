@@ -2,27 +2,36 @@
 
 **Design better. Code smarter.**
 
-An early-stage open-source assistant for designers and developers, focused on actionable design and code feedback.
+An open-source preview for designers and developers. The development branch implements screenshot UX review, color contrast calculation, code review and documentation generation. AI integration and hosted deployment are not yet validated.
 
-## MVP roadmap
+## Local setup
 
-- Screenshot-based UX review with clearly labeled AI suggestions
-- Manual accessibility checklist and deterministic color contrast calculator
-- Code explanation and review
-- README and test suggestion generation
+Requires Python 3.11 or newer.
 
-## Status
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
 
-Development in progress. These features are planned, not yet released. AI output must be reviewed by a human; screenshot analysis cannot certify accessibility compliance.
+On Windows, activate with `.venv\\Scripts\\activate` instead. Color contrast works without an API key. For AI features, configure `GEMINI_API_KEY` as an environment variable or hosting secret. Optionally set `GEMINI_MODEL` to an available compatible model. Never commit keys.
 
-## Proposed stack
+## Tests
 
-Python, Streamlit and an optional Gemini API integration. Keep API keys in environment variables or hosting secrets. Never commit credentials or upload confidential designs or source code without authorization.
+```sh
+python -m unittest discover -s tests -v
+python -m py_compile app.py contrast.py
+```
+
+## Privacy and limitations
+
+AI features send submitted content to Google Gemini after user consent. Do not submit confidential material, personal data or credentials. AI feedback requires human review. Screenshot analysis and color contrast alone cannot certify accessibility compliance. Submitted code is not executed.
 
 ## Contributing
 
-Open an issue describing a reproducible problem or proposed improvement before submitting substantial changes. Small documentation fixes are welcome. Include tests where applicable and disclose relevant limitations.
+Open an issue with reproducible steps or a proposed improvement. Include tests where applicable.
 
 ## License
 
-See the repository license file for applicable terms.
+See the repository license file.
