@@ -5,7 +5,7 @@ from collections import deque
 import streamlit as st
 from contrast import contrast_ratio
 from google import genai
-from google.genai import types
+from google.genai import types, errors
 
 st.set_page_config(page_title="AI Dev Helper", page_icon="✦", layout="wide")
 @st.cache_resource
@@ -27,7 +27,7 @@ st.sidebar.title("✦ AI Dev Helper")
 st.sidebar.caption("Design better. Code smarter.")
 mode = st.sidebar.selectbox("Workspace", ["UX review", "Color contrast", "Code review", "Documentation"])
 st.sidebar.divider()
-st.sidebar.caption("v0.1 · Preview")
+st.sidebar.caption("v0.2.1 · Preview")
 st.sidebar.markdown("[Source code](https://github.com/vadivel0085/-ai-dev-helper)")
 st.caption("AI DEV HELPER / WORKSPACE")
 st.title(mode)
@@ -85,8 +85,23 @@ else:
                 with st.spinner("Generating feedback..."):
                     response = client.models.generate_content(model=os.getenv("GEMINI_MODEL","gemini-2.5-flash"), contents=parts)
                 st.session_state["report_" + mode] = response.text or "No feedback returned."
-            except Exception:
-                st.error("AI request failed. Check configuration, model availability and quota.")
+            except errors.APIError as exc:
+                code = getattr(exc, "code", None)
+                messages = {
+                    400: "Invalid request or API configuration. Check the model and key in Google AI Studio.",
+                    401: "Authentication failed. Check the Gemini API key.",
+                    403: "Access denied. Check API key restrictions and project permissions.",
+                    404: "Model not found. Check GEMINI_MODEL in Streamlit secrets.",
+                    429: "Google Gemini quota or rate limit reached. Check your project usage in Google AI Studio.",
+                    500: "Google Gemini encountered a server error. Try again later.",
+                    503: "Google Gemini is temporarily unavailable. Try again later."
+                }
+                st.error(messages.get(code, "Gemini API request failed. Check your project configuration."))
+                if isinstance(code, int):
+                    st.caption(f"Gemini error code: {code}")
+            except Exception as exc:
+                st.error("Application or network error. Try again with a small PNG or JPEG.")
+                st.caption("Diagnostic category: " + type(exc).__name__)
 
     report = st.session_state.get("report_" + mode)
     if report:
