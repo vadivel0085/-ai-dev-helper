@@ -1,46 +1,28 @@
-AI Dev Helper 🤖
+# AI Dev Helper
 
-An open-source AI assistant for developers.
+**Design better. Code smarter.**
 
-AI Dev Helper helps developers understand, document, review, and improve their code using AI.
+An early-stage open-source assistant for designers and developers, focused on actionable design and code feedback.
 
-Features
+## MVP roadmap
 
-* 📝 Generate README documentation
-* 🔍 Review source code
-* 🐛 Explain potential bugs
-* 🧪 Suggest unit tests
-* 💡 Suggest code improvements
-* 📚 Generate code documentation
+- Screenshot-based UX review with clearly labeled AI suggestions
+- Manual accessibility checklist and deterministic color contrast calculator
+- Code explanation and review
+- README and test suggestion generation
 
-Why AI Dev Helper?
+## Status
 
-Developers spend a significant amount of time writing documentation, reviewing code, understanding unfamiliar code, and creating tests.
+Development in progress. These features are planned, not yet released. AI output must be reviewed by a human; screenshot analysis cannot certify accessibility compliance.
 
-AI Dev Helper aims to make these tasks faster while keeping the project simple, transparent, and open source.
+## Proposed stack
 
-Project Status
+Python, Streamlit and an optional Gemini API integration. Keep API keys in environment variables or hosting secrets. Never commit credentials or upload confidential designs or source code without authorization.
 
-🚧 Early development
+## Contributing
 
-The project is currently being developed. Contributions and ideas are welcome.
+Open an issue describing a reproducible problem or proposed improvement before submitting substantial changes. Small documentation fixes are welcome. Include tests where applicable and disclose relevant limitations.
 
-Roadmap
+## License
 
-* Basic web interface
-* AI code explanation
-* README generator
-* Code review assistant
-* Unit test generator
-* GitHub integration
-* Support for multiple AI providers
-* Automated tests
-* Developer API
-
-Contributing
-
-Contributions, bug reports, feature requests, and documentation improvements are welcome.
-
-License
-
-This project will be released under an open-source license.
+See the repository license file for applicable terms.
