@@ -1,46 +1,37 @@
-AI Dev Helper 🤖
+# AI Dev Helper
 
-An open-source AI assistant for developers.
+**Design better. Code smarter.**
 
-AI Dev Helper helps developers understand, document, review, and improve their code using AI.
+An open-source preview for designers and developers. The development branch implements screenshot UX review, color contrast calculation, code review and documentation generation. AI integration and hosted deployment are not yet validated.
 
-Features
+## Local setup
 
-* 📝 Generate README documentation
-* 🔍 Review source code
-* 🐛 Explain potential bugs
-* 🧪 Suggest unit tests
-* 💡 Suggest code improvements
-* 📚 Generate code documentation
+Requires Python 3.11 or newer.
 
-Why AI Dev Helper?
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
 
-Developers spend a significant amount of time writing documentation, reviewing code, understanding unfamiliar code, and creating tests.
+On Windows, activate with `.venv\\Scripts\\activate` instead. Color contrast works without an API key. For AI features, configure `GEMINI_API_KEY` as an environment variable or hosting secret. Optionally set `GEMINI_MODEL` to an available compatible model. Never commit keys.
 
-AI Dev Helper aims to make these tasks faster while keeping the project simple, transparent, and open source.
+## Tests
 
-Project Status
+```sh
+python -m unittest discover -s tests -v
+python -m py_compile app.py contrast.py
+```
 
-🚧 Early development
+## Privacy and limitations
 
-The project is currently being developed. Contributions and ideas are welcome.
+AI features send submitted content to Google Gemini after user consent. Do not submit confidential material, personal data or credentials. AI feedback requires human review. Screenshot analysis and color contrast alone cannot certify accessibility compliance. Submitted code is not executed.
 
-Roadmap
+## Contributing
 
-* Basic web interface
-* AI code explanation
-* README generator
-* Code review assistant
-* Unit test generator
-* GitHub integration
-* Support for multiple AI providers
-* Automated tests
-* Developer API
+Open an issue with reproducible steps or a proposed improvement. Include tests where applicable.
 
-Contributing
+## License
 
-Contributions, bug reports, feature requests, and documentation improvements are welcome.
-
-License
-
-This project will be released under an open-source license.
+See the repository license file.
